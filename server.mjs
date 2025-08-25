@@ -7,9 +7,11 @@ const server = createServer ((req, res) => {
 
     res.statusCode = 200; // Impostiamo la risposta del server con "200 OK" (il codice 200 sta a indicare che la richiesta è andata a buon fine)
 
-    res.setHeader("Content-Type", "text/html") // Indica che il contenuto della richiesta sarà di tipo HTML
+    res.setHeader("Content-Type", "application/json") 
 
-    res.end("<html><body><h1>Questa pagina ospita un server con node.js</h1></body></html>") // Con res.end scriviamo quello che dovrà restituire come risposta il server
+    const jsonResponseBody = JSON.stringify({ location: "Mars" })
+
+    res.end(jsonResponseBody) 
 })
 
 server.listen(3000, () => { // Indichiamo che il server deve stare in ascolto sulla porta 3000
